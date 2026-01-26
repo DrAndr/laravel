@@ -1,8 +1,9 @@
 FROM php:8.3-fpm
 
 RUN apt-get update && apt-get install -y \
-    git unzip libpq-dev curl \
-    && docker-php-ext-install pdo pdo_pgsql
+    git unzip libpq-dev curl libicu-dev \
+    && docker-php-ext-install pdo pdo_pgsql lsof intl \
+    && docker-php-ext-enable intl
 
 RUN curl -sS https://getcomposer.org/installer | php -- \
     --install-dir=/usr/local/bin \
