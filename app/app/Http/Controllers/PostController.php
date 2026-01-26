@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\Post;
-use App\Models\Category;
 use Illuminate\Http\Request;
 
 class PostController extends Controller
@@ -14,10 +13,10 @@ class PostController extends Controller
     public function index()
     {
         //get cats list... in the PostController? Looks like mistake =(
-        $categories = Category::get();
+        // $categories = Category::get();
         $posts = Post::orderby('created_at', 'desc')->paginate(6);
 
-        return view('dashboard', compact('categories', 'posts'));
+        return view('dashboard', compact('posts'));
     }
 
     /**
