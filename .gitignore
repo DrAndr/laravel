@@ -1,2 +1,5 @@
 .env
 .vscode
+
+*/**/.php-cs-fixer.dist.php
+.php-cs-fixer.dist.php
